@@ -10,9 +10,9 @@ module ActiveHashcash
       MIN_PREFIX = 16 # Reject nets too large
 
       validates :first_address, :last_address, presence: true, length: {is: 4}
-      validates :anonymous_score, inclusion: {in: 0..1}
-      validates :abuse_score, inclusion: {in: 0..2}
-      validates :attack_score, inclusion: {in: 0..4}
+      validates :anonymous_score, inclusion: {in: 0..100}
+      validates :abuse_score, inclusion: {in: 0..100}
+      validates :attack_score, inclusion: {in: 0..100}
 
       # PK probes for ancestor CIDRs /MIN_PREFIX../32 (wider prefixes are ignored).
       scope :by_address, -> (string) {

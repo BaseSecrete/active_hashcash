@@ -7,8 +7,8 @@ class ActiveHashcash::Reputation::UpdateAnonymousScoreJobTest < ActiveSupport::T
     with_stubbed_job_fetch(ActiveHashcash::Reputation::UpdateAnonymousScoreJob, "1.2.3.4\n203.0.113.0/24\n") do
       ActiveHashcash::Reputation::UpdateAnonymousScoreJob.perform_now
     end
-    assert_equal(1, ActiveHashcash::Reputation.scores("1.2.3.4")[:anonymous])
-    assert_equal(1, ActiveHashcash::Reputation.scores("203.0.113.50")[:anonymous])
+    assert_equal(25, ActiveHashcash::Reputation.scores("1.2.3.4")[:anonymous])
+    assert_equal(25, ActiveHashcash::Reputation.scores("203.0.113.50")[:anonymous])
   end
 
   def test_perform_skips_overly_broad_nets
@@ -18,6 +18,6 @@ class ActiveHashcash::Reputation::UpdateAnonymousScoreJobTest < ActiveSupport::T
       end
     end
     assert_equal(0, ActiveHashcash::Reputation.scores("1.0.0.0")[:anonymous])
-    assert_equal(1, ActiveHashcash::Reputation.scores("2.0.0.0")[:anonymous])
+    assert_equal(25, ActiveHashcash::Reputation.scores("2.0.0.0")[:anonymous])
   end
 end

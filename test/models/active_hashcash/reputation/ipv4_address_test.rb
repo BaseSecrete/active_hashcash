@@ -5,7 +5,7 @@ class ActiveHashcash::Reputation::IPv4AddressTest < ActiveSupport::TestCase
   def test_scores
     scores = {abuse: 0, anonymous: 0, attack: 0}
     assert_equal(scores, ActiveHashcash::Reputation::IPv4Address.scores("10.6.0.0"))
-    assert_equal(scores.merge(abuse: 2, attack: 4), ActiveHashcash::Reputation::IPv4Address.scores("10.6.6.6"))
+    assert_equal(scores.merge(abuse: 50, attack: 100), ActiveHashcash::Reputation::IPv4Address.scores("10.6.6.6"))
     assert_equal(scores, ActiveHashcash::Reputation::IPv4Address.scores("invalid"))
   end
 

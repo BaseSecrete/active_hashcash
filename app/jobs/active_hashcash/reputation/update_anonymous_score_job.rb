@@ -4,7 +4,7 @@ module ActiveHashcash
   module Reputation
     class UpdateAnonymousScoreJob < UpdateScoreJob
       URLS = {
-        "https://iplists.firehol.org/files/firehol_anonymous.netset" => 1
+        "https://iplists.firehol.org/files/firehol_anonymous.netset" => 25
       }.freeze
 
       def max_body_size

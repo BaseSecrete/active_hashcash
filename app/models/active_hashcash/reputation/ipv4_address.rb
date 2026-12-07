@@ -8,9 +8,9 @@ module ActiveHashcash
       self.table_name = "active_hashcash_reputation_ipv4_addresses"
 
       validates :id, presence: true, length: {is: 4}
-      validates :anonymous_score, inclusion: {in: 0..1}
-      validates :abuse_score, inclusion: {in: 0..2}
-      validates :attack_score, inclusion: {in: 0..4}
+      validates :anonymous_score, inclusion: {in: 0..100}
+      validates :abuse_score, inclusion: {in: 0..100}
+      validates :attack_score, inclusion: {in: 0..100}
 
       def self.scores(ip)
         abuse, anonymous, attack = where(id: ActiveRecord::Type::Binary.new.serialize(IPAddr.new(ip).hton)).pick(:abuse_score, :anonymous_score, :attack_score)
