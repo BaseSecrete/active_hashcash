@@ -7,25 +7,27 @@ class ActiveHashcash::Reputation::UpdateAbuseScoreJobTest < ActiveSupport::TestC
     with_stubbed_job_fetch(ActiveHashcash::Reputation::UpdateAbuseScoreJob, "1.2.3.4\n203.0.113.0/24\n") do
       ActiveHashcash::Reputation::UpdateAbuseScoreJob.perform_now
     end
-    assert_equal(50, ActiveHashcash::Reputation.scores("1.2.3.4")[:abuse])
-    assert_equal(50, ActiveHashcash::Reputation.scores("203.0.113.50")[:abuse])
+    assert_equal(100, ActiveHashcash::Reputation.scores("1.2.3.4")[:abuse])
+    assert_equal(100, ActiveHashcash::Reputation.scores("203.0.113.50")[:abuse])
   end
 
   def test_perform_keeps_higher_score
     job = ActiveHashcash::Reputation::UpdateAbuseScoreJob.new
     bodies = {
       "https://iplists.firehol.org/files/firehol_abusers_1d.netset" => "1.2.3.4\n",
+      "https://iplists.firehol.org/files/abuseipdb_1d.ipset" => "",
       "https://netapi.com/api2/?method=compromised&dataset_type=ip&category=B,D" => "# NetAPI.com - compromised IPs, custom list.\n9.9.9.9\n",
       "https://iplists.firehol.org/files/firehol_abusers_30d.netset" => "1.2.3.4\n5.6.7.8\n9.9.9.9\n",
-      "https://netapi.com/api2/?method=compromised&dataset_type=ip-all&window=30d&category=B,D" => "# NetAPI.com - compromised IPs, custom list.\n9.9.9.9\n8.8.4.4\n"
+      "https://iplists.firehol.org/files/abuseipdb_30d.ipset" => "",
+      "https://netapi.com/api2/?method=compromised&dataset_type=ip-all&window=30d&category=B,D" => "# NetAPI.com - compromised IPs, custom list.\n9.9.9.9\n8.8.4.4\n",
     }
     job.define_singleton_method(:fetch) { |url = nil| bodies.fetch(url) }
     ActiveHashcash::Reputation::UpdateAbuseScoreJob.stub(:new, job) do
       ActiveHashcash::Reputation::UpdateAbuseScoreJob.perform_now
     end
-    assert_equal(50, ActiveHashcash::Reputation.scores("1.2.3.4")[:abuse])
-    assert_equal(25, ActiveHashcash::Reputation.scores("5.6.7.8")[:abuse])
-    assert_equal(50, ActiveHashcash::Reputation.scores("9.9.9.9")[:abuse])
-    assert_equal(25, ActiveHashcash::Reputation.scores("8.8.4.4")[:abuse])
+    assert_equal(100, ActiveHashcash::Reputation.scores("1.2.3.4")[:abuse])
+    assert_equal(50, ActiveHashcash::Reputation.scores("5.6.7.8")[:abuse])
+    assert_equal(100, ActiveHashcash::Reputation.scores("9.9.9.9")[:abuse])
+    assert_equal(50, ActiveHashcash::Reputation.scores("8.8.4.4")[:abuse])
   end
 end

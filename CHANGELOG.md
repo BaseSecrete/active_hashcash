@@ -1,5 +1,6 @@
 # Changelog of ActiveHashcash
 
+- Import AbuseIPDB 100% confident
 - Import NetAPI honeypot block lists (@slavaolesik #28)
 - Relax default throttle windows to 15m/1h/1d
 

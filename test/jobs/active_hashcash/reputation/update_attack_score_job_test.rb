@@ -28,7 +28,7 @@ class ActiveHashcash::Reputation::UpdateAttackScoreJobTest < ActiveSupport::Test
     assert_equal(100, ActiveHashcash::Reputation.scores("1.2.3.4")[:attack])
     assert_equal(50, ActiveHashcash::Reputation.scores("5.6.7.8")[:attack])
     assert_equal(25, ActiveHashcash::Reputation.scores("9.9.9.9")[:attack])
-    assert_equal(50, ActiveHashcash::Reputation.scores("8.8.4.4")[:attack])
-    assert_equal(25, ActiveHashcash::Reputation.scores("4.4.4.4")[:attack])
+    assert_equal(100, ActiveHashcash::Reputation.scores("8.8.4.4")[:attack])
+    assert_equal(50, ActiveHashcash::Reputation.scores("4.4.4.4")[:attack])
   end
 end

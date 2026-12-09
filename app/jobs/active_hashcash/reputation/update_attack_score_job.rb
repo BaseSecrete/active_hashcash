@@ -8,9 +8,9 @@ module ActiveHashcash
         "https://iplists.firehol.org/files/firehol_level1.netset" => 100,
         "https://iplists.firehol.org/files/firehol_level2.netset" => 75,
         "https://iplists.firehol.org/files/firehol_level3.netset" => 50,
-        "https://netapi.com/api2/?method=compromised&dataset_type=ip&category=C" => 50,
         "https://iplists.firehol.org/files/firehol_level4.netset" => 25,
-        "https://netapi.com/api2/?method=compromised&dataset_type=ip-all&window=30d&category=C" => 25
+        "https://netapi.com/api2/?method=compromised&dataset_type=ip&category=C" => 100,
+        "https://netapi.com/api2/?method=compromised&dataset_type=ip-all&window=30d&category=C" => 50
       }.freeze
     end
   end
