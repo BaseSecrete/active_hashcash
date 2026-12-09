@@ -55,6 +55,14 @@ module ActiveHashcash
       def self.delete_zero_scores
         where(anonymous_score: 0, abuse_score: 0, attack_score: 0).delete_all
       end
+
+      def size
+        last_address.unpack1("N") - first_address.unpack1("N") + 1
+      end
+
+      def self.total_size
+        pluck(:first_address, :last_address).sum(0) { |first, last| last.unpack1("N") - first.unpack1("N") + 1 }
+      end
     end
   end
 end

@@ -34,4 +34,9 @@ class ActiveHashcash::Reputation::IPv4RangeTest < ActiveSupport::TestCase
       ActiveHashcash::Reputation::IPv4Range.delete_zero_scores
     end
   end
+
+  def test_size
+    assert_equal(65_536, ActiveHashcash::Reputation::IPv4Range.first.size)
+    assert_equal(65_536, ActiveHashcash::Reputation::IPv4Range.total_size)
+  end
 end
