@@ -34,10 +34,11 @@ module ActiveHashcash
 
       def self.reset_score(name, entries)
         column = :"#{name}_score"
-        entries.uniq! { |ip, _| ip }
+        highest = {}
+        entries.each { |ip, score| highest[ip] = score if highest[ip].to_i < score }
         transaction do
           where(column => 1..).update_all(column => 0)
-          entries.each_slice(10_000) { |batch| upsert_score(column, batch) }
+          highest.to_a.each_slice(10_000) { |batch| upsert_score(column, batch) }
         end
       end
 

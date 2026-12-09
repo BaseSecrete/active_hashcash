@@ -3,7 +3,6 @@
 module ActiveHashcash
   module Reputation
     class UpdateAttackScoreJob < UpdateScoreJob
-      # Higher scores first so upsert_score keeps the max via uniq.
       URLS = {
         "https://iplists.firehol.org/files/firehol_level1.netset" => 100,
         "https://iplists.firehol.org/files/firehol_level2.netset" => 75,

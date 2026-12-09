@@ -16,12 +16,12 @@ class ActiveHashcash::Reputation::IPv4RangeTest < ActiveSupport::TestCase
 
   def test_reset_score
     ip = IPAddr.new("203.0.113.0/24")
-    ActiveHashcash::Reputation::IPv4Range.reset_score(:anonymous, [[ip, 1]])
-    assert_equal(1, ActiveHashcash::Reputation::IPv4Range.scores("203.0.113.50")[:anonymous])
+    ActiveHashcash::Reputation::IPv4Range.reset_score(:attack, [[ip, 1], [ip, 4], [ip, 2]])
+    assert_equal(4, ActiveHashcash::Reputation::IPv4Range.scores("203.0.113.50")[:attack])
 
-    ActiveHashcash::Reputation::IPv4Range.reset_score(:anonymous, [[IPAddr.new("198.51.100.0/24"), 1]])
-    assert_equal(0, ActiveHashcash::Reputation::IPv4Range.scores("203.0.113.50")[:anonymous])
-    assert_equal(1, ActiveHashcash::Reputation::IPv4Range.scores("198.51.100.1")[:anonymous])
+    ActiveHashcash::Reputation::IPv4Range.reset_score(:attack, [[IPAddr.new("198.51.100.0/24"), 1]])
+    assert_equal(0, ActiveHashcash::Reputation::IPv4Range.scores("203.0.113.50")[:attack])
+    assert_equal(1, ActiveHashcash::Reputation::IPv4Range.scores("198.51.100.1")[:attack])
   end
 
   def test_delete_zero_scores
