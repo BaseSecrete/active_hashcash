@@ -2,6 +2,7 @@
 
 
 - Use the highest reputation score for the penalty instead of summing categories
+- Import NERD CESNET IP reputations (~ 400K new IPs)
 - Import AbuseIPDB 100% confident
 - Import NetAPI honeypot block lists (@slavaolesik #28)
 - Relax default throttle windows to 15m/1h/1d
