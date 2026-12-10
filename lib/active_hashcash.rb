@@ -127,7 +127,7 @@ module ActiveHashcash
 
   # Compute a reputation penalty for the current IP.
   def hashcash_reputation_penalty
-    Reputation.scores(hashcash_ip_address).values.max / (25.0/4) # (25/4) matches the old formula score * 4
+    Reputation.scores(hashcash_ip_address).values.max / 5.0
   end
 
   # Override if you want to rename the hashcash param.
