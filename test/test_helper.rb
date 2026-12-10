@@ -25,11 +25,22 @@ class ActiveSupport::TestCase
   end
 
   def with_stubbed_job_fetch(job_class, body)
-    job = job_class.new
-    job.stub(:fetch, body) do
-      job_class.stub(:new, job) do
-        yield
+    with_stubbed_source_bodies(job_class::SOURCES, Hash.new(body)) { yield }
+  end
+
+  def with_stubbed_source_bodies(sources, bodies)
+    if sources.empty?
+      yield
+    else
+      source, *rest = sources
+      source.stub(:fetch, bodies[source.url]) do
+        with_stubbed_source_bodies(rest, bodies) { yield }
       end
     end
+  end
+
+  def nerd_csv(*rows)
+    header = "# ip,conf_scan,conf_login,conf_ddos,conf_ddos-amplifier,conf_spam,conf_malware_distribution,conf_cc,conf_botnet_drone,conf_phishing_site,conf_exploit\n"
+    header + rows.map { |row| "#{row}\n" }.join
   end
 end
