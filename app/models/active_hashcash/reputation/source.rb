@@ -9,7 +9,7 @@ module ActiveHashcash
     class Source
       attr_reader :url, :entries
 
-      def initialize(url, open_timeout: 5, read_timeout: 20, max_body_size: 50.megabytes)
+      def initialize(url, open_timeout: 5, read_timeout: 30, max_body_size: 100.megabytes)
         @url = url
         @open_timeout = open_timeout
         @read_timeout = read_timeout
