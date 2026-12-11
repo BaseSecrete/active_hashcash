@@ -159,7 +159,8 @@ end
 
 Complexity controls the base proof-of-work difficulty.
 Increasing by one doubles the work time.
-By default its value is 20 and you can change it with `ActiveHashcash.bits = 24` or by overriding the method `hashcash_bits` in the controller.
+By default its value is 20 and solving it takes roughly 1 second on a desktop.
+You can change it with `ActiveHashcash.bits = 24` or by overriding the method `hashcash_bits` in the controller.
 
 ### Penalties
 
@@ -213,25 +214,32 @@ end
 
 ### For IPs with poor reputation
 
-The following lists are used to increase the complexity for bad IPs:
+A penalty of up to 20 is added for IPs with the worst reputation.
+Reputation is a score from 1 to 100, based on the following block lists:
 
   - [FireHOL abusers 1 day](https://iplists.firehol.org/files/firehol_abusers_1d.netset)
   - [FireHOL abusers 30 days](https://iplists.firehol.org/files/firehol_abusers_30d.netset)
+  - [AbuseIPDB 1 day](https://iplists.firehol.org/files/abuseipdb_1d.ipset) (reports with 100% confidence)
+  - [AbuseIPDB 30 days](https://iplists.firehol.org/files/abuseipdb_30d.ipset) (reports with 100% confidence)
   - [FireHOL anonymous](https://iplists.firehol.org/files/firehol_anonymous.netset) (Tor, public proxies, etc.)
   - [FireHOL level 1](https://iplists.firehol.org/files/firehol_level1.netset)
   - [FireHOL level 2](https://iplists.firehol.org/files/firehol_level2.netset)
   - [FireHOL level 3](https://iplists.firehol.org/files/firehol_level3.netset)
   - [FireHOL level 4](https://iplists.firehol.org/files/firehol_level4.netset)
   - [NetAPI honeypot attackers](https://netapi.com/compromised-ips/): addresses that attacked NetAPI's honeypot sensors in the last 48 hours and in the last 30 days (password guessing and form spam count as abuse, exploits and probes as attack)
+  - [NERD CESNET](https://nerd.cesnet.cz/nerd/data/)
 
-The lists are stored in `ActiveHashcash::Reputation::IPv4Address` (single IPs) and `ActiveHashcash::Reputation::IPv4Range` (CIDR ranges). For this feature to do anything you must run the migration and schedule `ActiveHashcash::Reputation::UpdateAllScoresJob.perform_later` from a cron anywhere from once per hour to once per day.
-If you update too often you might be blocked.
+The lists are stored in `ActiveHashcash::Reputation::IPv4Address` (single IPs) and `ActiveHashcash::Reputation::IPv4Range` (CIDR ranges).
+For this feature to do anything you must run the migration and schedule `ActiveHashcash::Reputation::UpdateAllScoresJob.perform_later` from a cron anywhere from once per hour to once per day.
 Updating reputation for ranges probably will not work before Rails 7.1 because of composite primary key + `upsert_all`.
 
 If you don't trust these external lists, don't schedule that job and delete all records of `ActiveHashcash::Reputation::IPv4Address` and `ActiveHashcash::Reputation::IPv4Range`.
 
 The penalty can be high enough that the proof of work is almost impossible.
 That is useful to neutralize bots.
+
+As of 2026-12-11, these lists cover 3.8 million unique single IPs and 19.8 million unique IPs in ranges.
+By comparison, [AbuseIPDB](https://www.abuseipdb.com/statistics) lists 57 million IPs.
 
 ## Testing Your Application
 
