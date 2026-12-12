@@ -240,6 +240,7 @@ That is useful to neutralize bots.
 
 As of 2026-12-11, these lists cover 3.8 million unique single IPs and 19.8 million unique IPs in ranges.
 By comparison, [AbuseIPDB](https://www.abuseipdb.com/statistics) lists 57 million IPs.
+However, checking the IP reputation takes only 2 queries of 1 ms each, instead of hundreds of ms to call an external API.
 
 ## Testing Your Application
 
