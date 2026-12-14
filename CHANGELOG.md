@@ -1,5 +1,6 @@
 # Changelog of ActiveHashcash
 
+## 0.7.0 (2026-12-14)
 
 - Use the highest reputation score for the penalty instead of summing categories
 - Import NERD CESNET IP reputations (~ 400K new IPs)
