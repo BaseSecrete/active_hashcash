@@ -17,6 +17,15 @@ Hashcash = window.Hashcash || function(input) {
   input.form.addEventListener("submit", this.preventFromAutoSubmitFromPasswordManagers.bind(this))
 }
 
+document.addEventListener("turbo:before-cache", function() {
+  Hashcash.cleanup()
+  var input = document.querySelector("input#hashcash")
+  if (input) {
+    input.value = ""
+    delete input.dataset.hashcashStarted
+  }
+})
+
 Hashcash.setup = function() {
   if (document.readyState == "loading") {
     document.addEventListener("DOMContentLoaded", Hashcash.setup)
